@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background:
+    radial-gradient(circle at 15% -12%, rgba(34, 211, 238, 0.18), transparent 22%),
+    radial-gradient(circle at 90% -10%, rgba(6, 182, 212, 0.12), transparent 20%),
+    radial-gradient(circle at top, #0f172a 0%, #020617 55%, #020617 100%);
+  --foreground: #e2e8f0;
+  --primary-500: #06b6d4;
+  --primary-400: #22d3ee;
+  --primary-300: #67e8f9;
 }
 
 @theme inline {
@@ -12,15 +18,128 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  min-height: 100vh;
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  background: #020617;
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -8%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--background);
+  background-repeat: no-repeat;
+  background-size: 120% 120%;
+  background-position: 50% 0%;
+  transform: translate3d(0, 0, 0) scale(1.02);
+  animation: ambient-bg-drift 14s ease-in-out infinite alternate;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+.retro-shell {
+  position: relative;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18, 36, 54, 0.95) 0%,
+      rgba(11, 24, 37, 0.94) 11%,
+      rgba(5, 12, 22, 0.94) 22%,
+      rgba(2, 6, 23, 0.97) 42%
+    ),
+    radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.08), transparent 22%);
+  box-shadow:
+    0 0 35px rgba(34, 211, 238, 0.2),
+    0 0 50px rgba(6, 182, 212, 0.1);
+  overflow: hidden;
+}
+
+.retro-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 100% 4px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.retro-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(103, 232, 249, 0.11) 0%,
+    rgba(34, 211, 238, 0.08) 8%,
+    rgba(14, 116, 144, 0.04) 16%,
+    rgba(2, 6, 23, 0) 30%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.app-theme {
+  color: #e2e8f0;
+}
+
+.app-theme section {
+  border-color: rgba(34, 211, 238, 0.25) !important;
+  background:
+    linear-gradient(160deg, rgba(15, 23, 42, 0.76), rgba(2, 6, 23, 0.7)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(103, 232, 249, 0.08),
+    0 8px 24px rgba(2, 6, 23, 0.35);
+}
+
+.app-theme section:nth-of-type(2n) {
+  background:
+    linear-gradient(160deg, rgba(15, 23, 42, 0.78), rgba(8, 19, 29, 0.68)) !important;
+}
+
+.app-theme button,
+.app-theme input {
+  min-height: 2.6rem;
+}
+
+.app-theme button {
+  transition: transform 140ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.app-theme button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.18);
+}
+
+@keyframes ambient-bg-drift {
+  0% {
+    background-position: 48% 0%;
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  50% {
+    background-position: 52% 1.5%;
+    transform: translate3d(-0.4%, -0.3%, 0) scale(1.03);
+  }
+  100% {
+    background-position: 50% -1.5%;
+    transform: translate3d(0.4%, 0.35%, 0) scale(1.025);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
 }
