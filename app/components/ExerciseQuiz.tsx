@@ -22,35 +22,34 @@ type ExerciseId =
   | "exercise11";
 
 const EXERCISE_SOLVED_STORAGE_KEY = "bubble-sort-exercise-solved";
+const EMPTY_SOLVED: Record<ExerciseId, boolean> = {
+  exercise1: false,
+  exercise2: false,
+  exercise3: false,
+  exercise4: false,
+  exercise5: false,
+  exercise6: false,
+  exercise7: false,
+  exercise8: false,
+  exercise9: false,
+  exercise10: false,
+  exercise11: false,
+};
 
 export default function ExerciseQuiz() {
   const [showConfetti, setShowConfetti] = useState(false);
 
   const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 });
   const [solved, setSolved] = useState<Record<ExerciseId, boolean>>(() => {
-    const fallback: Record<ExerciseId, boolean> = {
-      exercise1: false,
-      exercise2: false,
-      exercise3: false,
-      exercise4: false,
-      exercise5: false,
-      exercise6: false,
-      exercise7: false,
-      exercise8: false,
-      exercise9: false,
-      exercise10: false,
-      exercise11: false,
-    };
-
-    if (typeof window === "undefined") return fallback;
+    if (typeof window === "undefined") return EMPTY_SOLVED;
     const raw = window.localStorage.getItem(EXERCISE_SOLVED_STORAGE_KEY);
-    if (!raw) return fallback;
+    if (!raw) return EMPTY_SOLVED;
 
     try {
       const parsed = JSON.parse(raw) as Partial<Record<ExerciseId, boolean>>;
-      return { ...fallback, ...parsed };
+      return { ...EMPTY_SOLVED, ...parsed };
     } catch {
-      return fallback;
+      return EMPTY_SOLVED;
     }
   });
   const allAnswered = Object.values(solved).every(Boolean);
@@ -59,7 +58,6 @@ export default function ExerciseQuiz() {
   useEffect(() => {
     window.localStorage.setItem(EXERCISE_SOLVED_STORAGE_KEY, JSON.stringify(solved));
   }, [solved]);
-
   useEffect(() => {
     const updateSize = () => {
       setViewportSize({
@@ -74,7 +72,7 @@ export default function ExerciseQuiz() {
   }, []);
 
   const handleFinish = () => {
-    // if (!allAnswered) return;
+    if (!allAnswered) return;
     setShowConfetti(true);
     window.setTimeout(() => {
       setShowConfetti(false);
@@ -89,6 +87,11 @@ export default function ExerciseQuiz() {
           className="text-primary-500 underline"
           onClick={(e) => {
             e.preventDefault();
+            setSolved(EMPTY_SOLVED);
+            window.localStorage.setItem(
+              EXERCISE_SOLVED_STORAGE_KEY,
+              JSON.stringify(EMPTY_SOLVED),
+            );
             window.localStorage.setItem("bubble-sort-active-tab", "lesson");
             window.localStorage.setItem(
               "bubble-sort-lesson-flow",
@@ -193,7 +196,7 @@ export default function ExerciseQuiz() {
               type="button"
               onClick={handleFinish}
               className="rounded-full bg-cyan-500 px-3 py-1 text-sm font-semibold text-slate-50 disabled:cursor-not-allowed disabled:bg-cyan-800/50"
-              // disabled={!allAnswered}
+              disabled={!allAnswered}
             >
               Lerneinheit beenden
             </button>

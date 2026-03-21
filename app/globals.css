@@ -42,7 +42,7 @@ body::before {
   animation: ambient-bg-drift 14s ease-in-out infinite alternate;
 }
 
-body > * {
+body > :not([data-sonner-toaster]) {
   position: relative;
   z-index: 1;
 }
@@ -142,4 +142,14 @@ body > * {
   body::before {
     animation: none;
   }
+}
+
+/* Keep Sonner toasts above all app layers. */
+[data-sonner-toaster] {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+}
+
+[data-sonner-toast] {
+  z-index: 2147483647 !important;
 }

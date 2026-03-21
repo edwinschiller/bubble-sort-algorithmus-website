@@ -28,8 +28,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Toaster position="bottom-right" closeButton duration={Infinity} />
         {children}
+        <Toaster
+          position="bottom-right"
+          closeButton
+          duration={Infinity}
+          className="!z-[99999]"
+        />
       </body>
     </html>
   );
