@@ -684,7 +684,7 @@ function QuellcodeStep() {
             <span className="font-mono">return arr</span> gibt die fertig sortierte Kopie zurück.
           </li>
           <li>
-            <span className="font-mono">if __name__ == "__main__":</span> startet nur beim direkten
+            <span className="font-mono">if __name__ == &quot;__main__&quot;:</span> startet nur beim direkten
             Ausführen der Datei ein kleines Demo-Beispiel mit <span className="font-mono">print</span>.
           </li>
         </ul>
