@@ -646,29 +646,46 @@ function QuellcodeStep() {
         </h3>
         <ul className="list-disc space-y-1 pl-5 text-sm text-slate-200">
           <li>
-            <span className="font-mono">for i ...</span> steht für die{" "}
-            <span className="font-semibold">Durchläufe</span> (mehrmals von links nach rechts) Es wird durch die Liste iteriert.
+            <span className="font-mono">def bubble_sort(values: List[int]) -&gt; List[int]:</span>{" "}
+            definiert die Funktion: Sie bekommt eine Liste von Zahlen und gibt eine sortierte
+            Liste zurück.
           </li>
           <li>
-            <span className="font-mono">swapped = False</span> merkt sich: Wurde in diesem Durchlauf
-            etwas getauscht?
+            <span className="font-mono">arr = values.copy()</span> erstellt eine Kopie, damit die
+            ursprüngliche Eingabeliste unverändert bleibt.
           </li>
           <li>
-            <span className="font-mono">for index ...</span> geht durch die Nachbarn und vergleicht immer{" "}
-            <span className="font-semibold">zwei benachbarte</span> Elemente.
+            <span className="font-mono">for i in range(len(arr) - 1):</span> ist die äußere
+            Schleife für die Durchläufe. Nach jedem Durchlauf sitzt rechts mindestens ein weiteres
+            Element korrekt.
           </li>
           <li>
-            <span className="font-mono">if arr[index] &gt; arr[index + 1]</span> ist die Vergleichsregel: Wenn links
-            größer ist, tauschen.
+            <span className="font-mono">swapped = False</span> merkt sich, ob in diesem Durchlauf
+            ein Tausch passiert ist.
+          </li>
+          <li>
+            <span className="font-mono">for index in range(len(arr) - 1 - i):</span> läuft durch den
+            noch unsortierten Teil der Liste. Das <span className="font-mono">- i</span> spart
+            unnötige Vergleiche am Ende.
+          </li>
+          <li>
+            <span className="font-mono">if arr[index] &gt; arr[index + 1]</span> prüft: Steht links
+            eine größere Zahl als rechts? Wenn ja, ist die Reihenfolge falsch.
           </li>
           <li>
             <span className="font-mono">arr[index], arr[index + 1] = arr[index + 1], arr[index]</span>{" "}
-            ist die Tausch-Zeile. Sie vertauscht die beiden Werte, wenn die vorherige Bedingung
-            erfüllt ist.
+            tauscht die beiden Nachbarn in einer Zeile.
           </li>
           <li>
-            <span className="font-mono">if not swapped: break</span> bricht früh ab, wenn in einem Durchlauf
-            kein Tausch passiert ist (Best Case).
+            <span className="font-mono">if not swapped: break</span> beendet früh, wenn in einem
+            ganzen Durchlauf nichts getauscht wurde (Liste schon sortiert).
+          </li>
+          <li>
+            <span className="font-mono">return arr</span> gibt die fertig sortierte Kopie zurück.
+          </li>
+          <li>
+            <span className="font-mono">if __name__ == "__main__":</span> startet nur beim direkten
+            Ausführen der Datei ein kleines Demo-Beispiel mit <span className="font-mono">print</span>.
           </li>
         </ul>
       </div>
