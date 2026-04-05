@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import BubbleSortPlayground from "./BubbleSortController";
-import { Flag, Sparkles } from "lucide-react";
+import { Download, Flag, Sparkles } from "lucide-react";
 
 type LessonStepId =
   | "intro"
@@ -92,6 +92,38 @@ const LESSON_STEPS: LessonStepMeta[] = [
     kind: "info",
   },
 ];
+
+const PYTHON_DOWNLOAD_FILE_NAME = "bubble_sort.py";
+
+const PYTHON_BUBBLE_SORT_SOURCE = `from typing import List
+
+
+def bubble_sort(values: List[int]) -> List[int]:
+    arr = values.copy()
+
+    for i in range(len(arr) - 1):
+        swapped = False
+
+        # Durchlauf durch die Liste
+        for index in range(len(arr) - 1 - i):
+            # Vergleich der benachbarten Elemente
+            if arr[index] > arr[index + 1]:
+                # Tausch der benachbarten Elemente
+                arr[index], arr[index + 1] = arr[index + 1], arr[index]
+                swapped = True
+
+        if not swapped:
+            # Liste ist bereits sortiert
+            break
+
+    return arr
+
+
+if __name__ == "__main__":
+    demo_values = [5, 3, 8, 4]
+    print("Unsortiert:", demo_values)
+    print("Sortiert:  ", bubble_sort(demo_values))
+`;
 
 interface LessonFlowProps {
   onGoToExercises?: () => void;
@@ -567,6 +599,20 @@ bis swapped == false`}
 }
 
 function QuellcodeStep() {
+  const handleDownloadPythonCode = () => {
+    const blob = new Blob([PYTHON_BUBBLE_SORT_SOURCE], {
+      type: "text/x-python;charset=utf-8",
+    });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = PYTHON_DOWNLOAD_FILE_NAME;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-3 text-sm">
       <p>
@@ -576,31 +622,21 @@ function QuellcodeStep() {
       </p>
 
       <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-          Beispielcode (Python)
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
+            Beispielcode (Python)
+          </h3>
+          <button
+            type="button"
+            onClick={handleDownloadPythonCode}
+            className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/60 bg-black/50 px-3 py-1 text-xs font-medium text-cyan-200 transition hover:bg-cyan-500/20"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Download .py
+          </button>
+        </div>
         <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm leading-relaxed text-slate-100">
-          {`def bubble_sort(values: list[int]) -> list[int]:
-    arr = values.copy()
-
-    for i in range(len(arr) - 1):
-        swapped = False
-        
-        # Durchlauf durch die Liste
-        for index in range(len(arr) - 1 - i):
-
-            # Vergleich der benachbarten Elemente
-            if arr[index] > arr[index + 1]:
-            
-                # Tausch der benachbarten Elemente
-                arr[index], arr[index + 1] = arr[index + 1], arr[index]
-                swapped = True
-
-        if not swapped:
-            # Liste ist bereits sortiert
-            break
-
-    return arr`}
+          {PYTHON_BUBBLE_SORT_SOURCE}
         </pre>
       </div>
 
@@ -626,7 +662,9 @@ function QuellcodeStep() {
             größer ist, tauschen.
           </li>
           <li>
-          <span className="font-mono">arr[index] = arr[index + 1]</span> und <span className="font-mono">arr[index + 1] = arr[index]</span> sind die Tausch-Zeilen. Sie vertauschen die beiden Werte, wenn die vorherige Bedingung erfüllt ist.
+            <span className="font-mono">arr[index], arr[index + 1] = arr[index + 1], arr[index]</span>{" "}
+            ist die Tausch-Zeile. Sie vertauscht die beiden Werte, wenn die vorherige Bedingung
+            erfüllt ist.
           </li>
           <li>
             <span className="font-mono">if not swapped: break</span> bricht früh ab, wenn in einem Durchlauf
