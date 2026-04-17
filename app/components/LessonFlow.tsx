@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import BubbleSortPlayground from "./BubbleSortController";
-import { Flag, Sparkles } from "lucide-react";
+import { Download, Flag, Sparkles } from "lucide-react";
 
 type LessonStepId =
   | "intro"
@@ -92,6 +92,42 @@ const LESSON_STEPS: LessonStepMeta[] = [
     kind: "info",
   },
 ];
+
+const PYTHON_DOWNLOAD_FILE_NAME = "bubble_sort.py";
+
+const PYTHON_BUBBLE_SORT_SOURCE = `
+from typing import List
+import time
+
+
+def bubble_sort(values: List[int]) -> List[int]:
+    arr = values.copy()
+
+    for i in range(len(arr) - 1):
+        swapped = False
+
+        # Durchlauf durch die Liste
+        for index in range(len(arr) - 1 - i):
+            # Vergleich der benachbarten Elemente
+            if arr[index] > arr[index + 1]:
+                # Tausch der benachbarten Elemente
+                arr[index], arr[index + 1] = arr[index + 1], arr[index]
+                swapped = True
+            time.sleep(1) # Pause einer Sekunde für angenehmere Visualisierung
+            print(arr) # Ausgabe des aktuellen Zustands der Liste
+
+        if not swapped:
+            # Liste ist bereits sortiert
+            break
+
+    return arr
+
+
+if __name__ == "__main__":
+    demo_values = [5, 3, 8, 4]
+    print("Unsortiert:", demo_values)
+    print("Sortiert:  ", bubble_sort(demo_values))
+`;
 
 interface LessonFlowProps {
   onGoToExercises?: () => void;
@@ -567,6 +603,20 @@ bis swapped == false`}
 }
 
 function QuellcodeStep() {
+  const handleDownloadPythonCode = () => {
+    const blob = new Blob([PYTHON_BUBBLE_SORT_SOURCE], {
+      type: "text/x-python;charset=utf-8",
+    });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = PYTHON_DOWNLOAD_FILE_NAME;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-3 text-sm">
       <p>
@@ -576,31 +626,21 @@ function QuellcodeStep() {
       </p>
 
       <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-          Beispielcode (Python)
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
+            Beispielcode (Python)
+          </h3>
+          <button
+            type="button"
+            onClick={handleDownloadPythonCode}
+            className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/60 bg-black/50 px-3 py-1 text-xs font-medium text-cyan-200 transition hover:bg-cyan-500/20"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Download .py
+          </button>
+        </div>
         <pre className="mt-2 overflow-x-auto rounded-lg bg-slate-900 p-3 text-sm leading-relaxed text-slate-100">
-          {`def bubble_sort(values: list[int]) -> list[int]:
-    arr = values.copy()
-
-    for i in range(len(arr) - 1):
-        swapped = False
-        
-        # Durchlauf durch die Liste
-        for index in range(len(arr) - 1 - i):
-
-            # Vergleich der benachbarten Elemente
-            if arr[index] > arr[index + 1]:
-            
-                # Tausch der benachbarten Elemente
-                arr[index], arr[index + 1] = arr[index + 1], arr[index]
-                swapped = True
-
-        if not swapped:
-            # Liste ist bereits sortiert
-            break
-
-    return arr`}
+          {PYTHON_BUBBLE_SORT_SOURCE}
         </pre>
       </div>
 
@@ -610,27 +650,46 @@ function QuellcodeStep() {
         </h3>
         <ul className="list-disc space-y-1 pl-5 text-sm text-slate-200">
           <li>
-            <span className="font-mono">for i ...</span> steht für die{" "}
-            <span className="font-semibold">Durchläufe</span> (mehrmals von links nach rechts) Es wird durch die Liste iteriert.
+            <span className="font-mono">def bubble_sort(values: List[int]) -&gt; List[int]:</span>{" "}
+            definiert die Funktion: Sie bekommt eine Liste von Zahlen und gibt eine sortierte
+            Liste zurück.
           </li>
           <li>
-            <span className="font-mono">swapped = False</span> merkt sich: Wurde in diesem Durchlauf
-            etwas getauscht?
+            <span className="font-mono">arr = values.copy()</span> erstellt eine Kopie, damit die
+            ursprüngliche Eingabeliste unverändert bleibt.
           </li>
           <li>
-            <span className="font-mono">for index ...</span> geht durch die Nachbarn und vergleicht immer{" "}
-            <span className="font-semibold">zwei benachbarte</span> Elemente.
+            <span className="font-mono">for i in range(len(arr) - 1):</span> ist die äußere
+            Schleife für die Durchläufe. Nach jedem Durchlauf sitzt rechts mindestens ein weiteres
+            Element korrekt.
           </li>
           <li>
-            <span className="font-mono">if arr[index] &gt; arr[index + 1]</span> ist die Vergleichsregel: Wenn links
-            größer ist, tauschen.
+            <span className="font-mono">swapped = False</span> merkt sich, ob in diesem Durchlauf
+            ein Tausch passiert ist.
           </li>
           <li>
-          <span className="font-mono">arr[index] = arr[index + 1]</span> und <span className="font-mono">arr[index + 1] = arr[index]</span> sind die Tausch-Zeilen. Sie vertauschen die beiden Werte, wenn die vorherige Bedingung erfüllt ist.
+            <span className="font-mono">for index in range(len(arr) - 1 - i):</span> läuft durch den
+            noch unsortierten Teil der Liste. Das <span className="font-mono">- i</span> spart
+            unnötige Vergleiche am Ende.
           </li>
           <li>
-            <span className="font-mono">if not swapped: break</span> bricht früh ab, wenn in einem Durchlauf
-            kein Tausch passiert ist (Best Case).
+            <span className="font-mono">if arr[index] &gt; arr[index + 1]</span> prüft: Steht links
+            eine größere Zahl als rechts? Wenn ja, ist die Reihenfolge falsch.
+          </li>
+          <li>
+            <span className="font-mono">arr[index], arr[index + 1] = arr[index + 1], arr[index]</span>{" "}
+            tauscht die beiden Nachbarn in einer Zeile.
+          </li>
+          <li>
+            <span className="font-mono">if not swapped: break</span> beendet früh, wenn in einem
+            ganzen Durchlauf nichts getauscht wurde (Liste schon sortiert).
+          </li>
+          <li>
+            <span className="font-mono">return arr</span> gibt die fertig sortierte Kopie zurück.
+          </li>
+          <li>
+            <span className="font-mono">if __name__ == &quot;__main__&quot;:</span> startet nur beim direkten
+            Ausführen der Datei ein kleines Demo-Beispiel mit <span className="font-mono">print</span>.
           </li>
         </ul>
       </div>
